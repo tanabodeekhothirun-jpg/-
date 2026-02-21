@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วัดเจดีย์หลวงวรวิหาร - เชียงใหม่</title>
+    <link href="https://fonts.googleapis.com/css2?family=Charm:wght@400;700&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ตั้งค่าตัวแปรสี --- */
+        :root {
+            --gold-main: #eecfa1;       /* สีทองหลัก */
+            --gold-hover: #d4af37;      /* สีทองเข้ม (ตอนชี้) */
+            --text-dark: #333333;       /* สีตัวอักษรเนื้อหา */
+            --nav-bg: rgba(0, 0, 0, 0.85); /* สีพื้นหลังเมนู (โปร่งแสงนิดๆ) */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Sarabun', sans-serif;
+            /* ใส่รูปพื้นหลังตรงนี้ (เปลี่ยน url เป็นรูปที่คุณต้องการ) */
+            background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1599525282496-52261536b69a?q=80&w=2574&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+        }
+
+        /* --- Navbar (เมนูบาร์) --- */
+        header {
+            background-color: var(--nav-bg);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(5px); /* เบลอฉากหลังเมนู */
+            border-bottom: 1px solid rgba(238, 207, 161, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gold-main);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px var(--gold-hover);
+        }
+
+        .credit {
+            font-size: 0.9rem;
+            color: var(--gold-main);
+            opacity: 0.8;
+            font-family: 'Charm', cursive;
+        }
+
+        /* --- กล่องเนื้อหาหลัก --- */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 30px;
+            max-width: 1300px;
+            margin: 60px auto 20px auto; /* ระยะห่างจากด้านบน */
+            padding: 0 20px;
+        }
+
+        /* สไตล์ร่วมสำหรับกล่อง */
+        .box {
+            background-color: rgba(255, 255, 255, 0.95); /* พื้นหลังสีขาวโปร่งแสงนิดเดียว */
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            overflow: hidden;
+            border: 2px solid var(--gold-hover); /* กรอบสีทอง */
+        }
+
+        /* กล่องแผนที่ (ซ้าย) */
+        .map-box {
+            flex: 6; /* กว้าง 60% */
+            height: 500px;
+            position: relative;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* กล่องประวัติ (ขวา) */
+        .history-box {
+            flex: 4; /* กว้าง 40% */
+            height: 500px;
+            padding: 30px;
+            box-sizing: border-box;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-title {
+            text-align: center;
+            font-family: 'Charm', cursive;
+            font-size: 2.5rem;
+            color: #8b4513; /* สีน้ำตาลไหม้ */
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid var(--gold-hover);
+            padding-bottom: 10px;
+        }
+
+        .history-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* ปรับแต่ง Scrollbar */
+        .history-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        .history-content::-webkit-scrollbar-thumb {
+            background-color: var(--gold-hover);
+            border-radius: 4px;
+        }
+
+        /* --- ชื่อวัดด้านล่าง --- */
+        .footer-title {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-title h1 {
+            font-family: 'Charm', cursive;
+            font-size: 5rem;
+            color: var(--gold-main);
+            margin: 0;
+            text-shadow: 2px 2px 4px #000, 0 0 30px rgba(212, 175, 55, 0.4);
+            letter-spacing: 2px;
+        }
+
+        /* Responsive มือถือ */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+            .map-box, .history-box {
+                width: 100%;
+                height: 400px;
+                flex: none;
+            }
+            .footer-title h1 {
+                font-size: 3rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <nav class="nav-links">
+                <a href="#">หน้าหลัก</a>
+                <a href="/maping.html">ประวัติ</a>
+                <a href="#">สถาปัตยกรรม</a>
+                <a href="/maping.html">ติดต่อ</a>
+            </nav>
+            <div class="credit">จัดทำโดย D.T I.T โลโก้</div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div class="box map-box">
+            <iframe 
+                src="https://maps.google.com/maps?q=Wat%20Chedi%20Luang&t=&z=17&ie=UTF8&iwloc=&output=embed" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="box history-box">
+            <h2 class="history-title">ประวัติโดยย่อ</h2>
+            <div class="history-content">
+                <p>
+                    <strong>วัดเจดีย์หลวงวรวิหาร</strong> เป็นวัดเก่าแก่คู่บ้านคู่เมืองเชียงใหม่ สร้างขึ้นในสมัยพญาแสนเมืองมา (พ.ศ. 1928) กษัตริย์ราชวงศ์มังราย 
+                </p>
+                <p>
+                    สิ่งสำคัญที่สุดของวัดคือ <strong>"พระธาตุเจดีย์หลวง"</strong> ซึ่งในอดีตเคยเป็นเจดีย์ที่สูงที่สุดในภาคเหนือ แต่ได้พังทลายลงยอดหักหายไปจากเหตุแผ่นดินไหวครั้งใหญ่เมื่อปี พ.ศ. 2088
+                </p>
+                <p>
+                    นอกจากนี้ วัดเจดีย์หลวงยังเคยเป็นที่ประดิษฐาน <strong>พระแก้วมรกต</strong> นานถึง 80 ปี ก่อนที่จะถูกอัญเชิญไปยังเมืองหลวงพระบาง ปัจจุบันเป็นที่ตั้งของ "เสาอินทขีล" หรือเสาหลักเมืองเชียงใหม่ ซึ่งเป็นศูนย์รวมจิตใจของชาวเมือง
+                </p>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="footer-title">
+        <h1>วัดเจดีย์หลวงวรวิหาร</h1>
+    </div>
+
+</body>
+</html>

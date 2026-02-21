@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>เครื่องมือหาพิกัดแผนที่</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f0f0f0; }
+        .container { position: relative; display: inline-block; border: 5px solid red; cursor: crosshair; }
+        img { max-width: 1000px; display: block; }
+        #result { 
+            position: fixed; top: 10px; right: 10px; 
+            background: black; color: #0f0; padding: 20px; 
+            font-size: 1.2rem; border-radius: 10px; z-index: 100;
+        }
+        .dot { width: 10px; height: 10px; background: red; position: absolute; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <div id="result">คลิกที่จุดบนภาพ...</div>
+
+    <h1>คลิกที่สถานที่บนแผนที่ เพื่อเอาค่า %</h1>
+    
+    <div class="container" id="mapArea">
+       <img src="images/map_bg.jpg.jpg" id="myMap">
+    </div>
+
+    <script>
+        document.getElementById('mapArea').addEventListener('click', function (e) {
+            var rect = this.getBoundingClientRect();
+            var x = e.clientX - rect.left; // ตำแหน่ง X ในกล่อง
+            var y = e.clientY - rect.top;  // ตำแหน่ง Y ในกล่อง
+            
+            // คำนวณเป็นเปอร์เซ็นต์
+            var leftPercent = ((x / rect.width) * 100).toFixed(1);
+            var topPercent = ((y / rect.height) * 100).toFixed(1);
+            
+            // แสดงผลโค้ดที่ต้องก๊อปปี้
+            var codeText = 'style="top: ' + topPercent + '%; left: ' + leftPercent + '%;"';
+            document.getElementById('result').innerText = codeText;
+            
+            // สร้างจุดสีแดงให้เห็นตำแหน่งที่คลิก
+            var dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.style.top = topPercent + '%';
+            dot.style.left = leftPercent + '%';
+            this.appendChild(dot);
+            
+            // Copy อัตโนมัติ (ถ้าทำได้)
+            navigator.clipboard.writeText(codeText);
+            alert("ก๊อปปี้โค้ดแล้ว: " + codeText + "\nไปวางใน index.php ได้เลย!");
+        });
+    </script>
+</body>
+</html>
